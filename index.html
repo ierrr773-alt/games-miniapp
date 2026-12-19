@@ -9,17 +9,17 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
     :root {
-      --bg: var(--tg-theme-bg-color, #0f141d);
-      --card: var(--tg-theme-secondary-bg-color, #1a2230);
+      --bg: var(--tg-theme-bg-color, #0c1118);
+      --card: var(--tg-theme-secondary-bg-color, #17202d);
       --text: var(--tg-theme-text-color, #f4f7fb);
       --accent: var(--tg-theme-button-color, #2ea6ff);
       --accent-text: var(--tg-theme-button-text-color, #ffffff);
       --muted: #9aa7bd;
       --border: rgba(255, 255, 255, 0.08);
-      --red: #e53935;
-      --green: #2e7d32;
-      --yellow: #fbc02d;
-      --blue: #1e88e5;
+      --ludo-blue: #2389d8;
+      --ludo-red: #df4a3a;
+      --ludo-yellow: #d9a41e;
+      --ludo-green: #2ab261;
       --felt: #165b33;
     }
 
@@ -38,14 +38,14 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 12px 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
 
-    .title { font-size: 17px; font-weight: bold; margin: 0; }
+    .title { font-size: 16px; font-weight: bold; margin: 0; }
     .badge {
       background: rgba(46, 166, 255, 0.16);
       color: #6ec4ff;
@@ -54,16 +54,6 @@
       font-size: 12px;
       white-space: nowrap;
     }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .section-title { font-size: 13px; color: var(--muted); margin: 0 0 8px 0; }
 
     .sync-bar {
       display: flex;
@@ -76,104 +66,207 @@
       padding: 8px 12px;
       border-radius: 12px;
       font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
       margin-bottom: 12px;
     }
 
-    /* ===== طاولة لودو الكلاسيكية ===== */
-    .ludo-board-wrap {
+    .section-title { font-size: 13px; color: var(--muted); margin: 0 0 8px 0; }
+
+    /* ===== طاولة لودو 15x15 الكلاسيكية ===== */
+    .ludo-frame {
       width: 100%;
-      max-width: 350px;
-      margin: 8px auto 12px;
+      max-width: 368px;
+      margin: 6px auto 12px;
       aspect-ratio: 1 / 1;
-      background: #f8fafc;
-      border-radius: 14px;
-      padding: 6px;
-      border: 3px solid #263238;
+      background: #4e342e;
+      padding: 5px;
+      border-radius: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .ludo-grid {
+    .ludo-15 {
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: repeat(9, 1fr);
-      grid-template-rows: repeat(9, 1fr);
-      gap: 2px;
+      grid-template-columns: repeat(15, 1fr);
+      grid-template-rows: repeat(15, 1fr);
+      background: #ffffff;
+      border: 1px solid #1f2937;
+      position: relative;
     }
 
-    .sq {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 3px;
+    .l-cell {
+      border: 0.5px solid rgba(15, 23, 42, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      font-size: 10px;
+      font-size: 9px;
       color: #334155;
+      user-select: none;
     }
 
-    .sq.red-zone { background: var(--red); border-color: #b71c1c; }
-    .sq.green-zone { background: var(--green); border-color: #1b5e20; }
-    .sq.yellow-zone { background: var(--yellow); border-color: #f57f17; }
-    .sq.blue-zone { background: var(--blue); border-color: #0d47a1; }
+    .l-blue { background: var(--ludo-blue); }
+    .l-red { background: var(--ludo-red); }
+    .l-yellow { background: var(--ludo-yellow); }
+    .l-green { background: var(--ludo-green); }
+    .l-safe { background: #cbd5e1; }
 
-    .sq.red-path { background: #ffcdd2; }
-    .sq.green-path { background: #c8e6c9; }
-    .sq.yellow-path { background: #fff9c4; }
-    .sq.blue-path { background: #bbdefb; }
-
-    .home-yard {
-      background: #ffffff;
-      border-radius: 8px;
-      width: 74%;
-      height: 74%;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 4px;
-      padding: 4px;
-      align-items: center;
-      justify-items: center;
-    }
-
-    .center-home {
-      background: conic-gradient(
-        var(--green) 0deg 90deg,
-        var(--yellow) 90deg 180deg,
-        var(--blue) 180deg 270deg,
-        var(--red) 270deg 360deg
-      );
-      border-radius: 6px;
+    .l-yard {
+      padding: 10%;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-size: 14px;
-      font-weight: bold;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
     }
 
-    .pawn {
-      width: 15px;
-      height: 15px;
+    .l-yard-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.14);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      place-items: center;
+      padding: 10%;
+      gap: 6%;
+    }
+
+    .l-hole {
+      width: 68%;
+      aspect-ratio: 1 / 1;
       border-radius: 50%;
-      border: 2px solid #ffffff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.45);
-      cursor: pointer;
-      display: inline-flex;
+      background: rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .l-center {
+      background: conic-gradient(
+        var(--ludo-green) 0deg 90deg,
+        var(--ludo-yellow) 90deg 180deg,
+        var(--ludo-blue) 180deg 270deg,
+        var(--ludo-red) 270deg 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .token {
+      width: 82%;
+      height: 82%;
+      min-width: 14px;
+      min-height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff8e1;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+      display: flex;
       align-items: center;
       justify-content: center;
       font-size: 8px;
       font-weight: bold;
       color: #fff;
+      cursor: pointer;
     }
 
-    .pawn.p-red { background: #c62828; }
-    .pawn.p-green { background: #1b5e20; }
-    .pawn.p-yellow { background: #f9a825; color: #111; }
-    .pawn.p-blue { background: #1565c0; }
-    .pawn.selected { transform: scale(1.25); outline: 2px solid #111827; }
+    .token.t-blue { background: #0f5fa0; }
+    .token.t-red { background: #b42318; }
+    .token.t-yellow { background: #b47b00; color: #fff; }
+    .token.t-green { background: #157347; }
+    .token.selected { transform: scale(1.22); outline: 2px solid #fef08a; z-index: 5; }
 
-    /* ===== طاولة بلوت وأوراق اللعب الحقيقية ===== */
+    /* ===== طاولة جكارو الصليبية الخشبية ===== */
+    .jk-stage {
+      background: radial-gradient(circle at top, #5d4018 0%, #261909 100%);
+      border: 2px solid rgba(250, 204, 21, 0.35);
+      border-radius: 18px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    .jk-players-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+
+    .jk-seat {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .jk-board-box {
+      width: 100%;
+      max-width: 356px;
+      margin: 0 auto 10px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: 18px;
+      background: #6b1d1d;
+      padding: 6px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .jk-board-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .jk-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .jk-card {
+      background: #fffdf7;
+      color: #111827;
+      border-radius: 9px;
+      border: 2px solid transparent;
+      padding: 6px 4px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .jk-card.red { color: #c62828; }
+    .jk-card.selected {
+      transform: translateY(-5px);
+      border-color: #facc15;
+      box-shadow: 0 6px 14px rgba(250, 204, 21, 0.45);
+    }
+
+    .jk-card-top { width: 100%; display: flex; justify-content: space-between; font-size: 10px; font-weight: bold; padding: 0 2px; }
+    .jk-card-main { font-size: 17px; font-weight: 900; line-height: 1.05; }
+    .jk-card-sub { font-size: 9px; color: #475569; }
+
+    /* ===== بلوت، أونو، XO ===== */
     .baloot-felt {
       background: radial-gradient(circle at center, #1e7a46 0%, var(--felt) 100%);
       border: 2px solid rgba(255, 215, 110, 0.35);
@@ -208,85 +301,17 @@
       padding: 8px 6px;
       min-height: 82px;
       border: 2px solid transparent;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.12s ease;
     }
 
     .playing-card.red-suit { color: #d32f2f; }
-    .playing-card.black-suit { color: #1f2937; }
-    .playing-card.selected {
-      transform: translateY(-6px);
-      border-color: #ffd54f;
-      box-shadow: 0 6px 14px rgba(255, 213, 79, 0.45);
-    }
+    .playing-card.selected { transform: translateY(-6px); border-color: #ffd54f; }
 
-    .card-rank { font-size: 14px; font-weight: bold; }
-    .card-suit-big { font-size: 22px; line-height: 1; }
-    .card-sub { font-size: 10px; color: #4b5563; }
-
-    /* ===== لوحة جكارو الدائرية ===== */
-    .jackaroo-wrap {
-      width: 100%;
-      max-width: 340px;
-      margin: 8px auto 12px;
-      aspect-ratio: 1 / 1;
-      background: radial-gradient(circle, #24344d 0%, #131c2b 100%);
-      border: 3px solid #38bdf8;
-      border-radius: 50%;
-      position: relative;
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
-    }
-
-    .jk-hole {
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      margin-left: -12px;
-      margin-top: -12px;
-      border-radius: 50%;
-      background: #0b1018;
-      border: 2px solid #64748b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      color: #cbd5e1;
-    }
-
-    .jk-hole.start-red { border-color: #ef4444; background: rgba(239, 68, 68, 0.25); }
-    .jk-hole.start-blue { border-color: #3b82f6; background: rgba(59, 130, 246, 0.25); }
-    .jk-hole.start-green { border-color: #22c55e; background: rgba(34, 197, 94, 0.25); }
-    .jk-hole.start-yellow { border-color: #eab308; background: rgba(234, 179, 8, 0.25); }
-
-    .jk-center-info {
-      position: absolute;
-      inset: 28%;
-      border-radius: 50%;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-      font-size: 11px;
-      gap: 2px;
-    }
-
-    /* ===== أونو و XO ===== */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin: 10px 0;
-    }
-
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
     .card-item {
       background: #222c3f;
       border: 1px solid var(--border);
@@ -296,26 +321,14 @@
       cursor: pointer;
       color: var(--text);
     }
-
-    .card-item.selected {
-      border-color: #ffd166;
-      background: rgba(255, 209, 102, 0.16);
-    }
-
+    .card-item.selected { border-color: #ffd166; background: rgba(255, 209, 102, 0.16); }
     .card-item.uno-red { border-right: 4px solid #ff4d4f; }
     .card-item.uno-blue { border-right: 4px solid #3b82f6; }
     .card-item.uno-green { border-right: 4px solid #22c55e; }
     .card-item.uno-yellow { border-right: 4px solid #eab308; }
     .card-item.uno-wild { border-right: 4px solid #c084fc; }
 
-    .xo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      max-width: 260px;
-      margin: 12px auto;
-    }
-
+    .xo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 260px; margin: 12px auto; }
     .xo-cell {
       height: 70px;
       border-radius: 12px;
@@ -326,19 +339,8 @@
       cursor: pointer;
     }
 
-    .controls-row, .row-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .row-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .controls-row, .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 
     .piece-btn, .opt-btn {
       background: #253146;
@@ -349,18 +351,14 @@
       font-size: 12px;
       cursor: pointer;
     }
-
-    .piece-btn.active, .opt-btn.active {
-      border-color: var(--accent);
-      background: rgba(46, 166, 255, 0.22);
-    }
+    .piece-btn.active, .opt-btn.active { border-color: var(--accent); background: rgba(46, 166, 255, 0.22); }
 
     .dice-box {
-      font-size: 22px;
+      font-size: 18px;
       text-align: center;
       padding: 8px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
       margin: 8px 0;
     }
 
@@ -389,12 +387,7 @@
       margin-top: 8px;
     }
 
-    .status-msg {
-      font-size: 12px;
-      color: #8fd3ff;
-      margin-top: 8px;
-      min-height: 16px;
-    }
+    .status-msg { font-size: 12px; color: #8fd3ff; margin-top: 8px; min-height: 16px; }
   </style>
 </head>
 <body>
@@ -403,7 +396,7 @@
     <span class="badge" id="roomBadge">طاولة</span>
   </div>
 
-  <div class="sync-bar" id="syncBar">
+  <div class="sync-bar">
     <span id="syncStatus">🟢 مزامنة حية نشطة</span>
     <span id="lastMoveBy">بانتظار الحركات...</span>
   </div>
@@ -421,8 +414,8 @@
     const GAME_LABELS = {
       hub: "🎮 مركز الألعاب",
       ludo: "🎲 لودو الكلاسيكية",
+      jackaroo: "🎯 جكارو الصليبية",
       baloot: "♠️ بلوت الواقعية",
-      jackaroo: "🎯 جكارو الدائرية",
       uno: "🃏 أونو (Uno)",
       xo: "❌ إكس-أو (XO)",
       werewolf: "🐺 الذئب (المافيا)",
@@ -442,54 +435,34 @@
 
     let gameRef = null;
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
-      }
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
       const db = firebase.database();
       const roomId = chatId || "shared_lobby";
       gameRef = db.ref(`rooms/${roomId}/${gameKey}`);
-    } catch (err) {
-      document.getElementById("syncStatus").innerText = "⚠️ تحقق من رابط Firebase";
+    } catch (e) {
+      document.getElementById("syncStatus").innerText = "⚠️ تحقق من إعداد Firebase";
     }
 
     let onRemoteState = null;
 
     function syncLiveState(stateObj) {
-      const payload = {
-        ...stateObj,
-        lastBy: playerName,
-        updatedAt: Date.now()
-      };
-      if (gameRef) {
-        gameRef.set(payload).catch(() => {});
-      }
+      const payload = { ...stateObj, lastBy: playerName, updatedAt: Date.now() };
+      if (gameRef) gameRef.set(payload).catch(() => {});
       return payload;
     }
 
     function sendToBot(dataObj) {
-      const payload = JSON.stringify({
-        game: gameKey,
-        chat_id: chatId,
-        player: playerName,
-        ...dataObj
-      });
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        tg.sendData(payload);
-      } else {
-        alert("البيانات الجاهزة للبوت:\n" + payload);
-      }
+      const payload = JSON.stringify({ game: gameKey, chat_id: chatId, player: playerName, ...dataObj });
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) tg.sendData(payload);
+      else alert("البيانات الجاهزة للبوت:\n" + payload);
     }
 
     if (gameRef) {
-      gameRef.on("value", (snapshot) => {
-        const data = snapshot.val();
+      gameRef.on("value", (snap) => {
+        const data = snap.val();
         if (!data) return;
-        if (data.lastBy) {
-          document.getElementById("lastMoveBy").innerText = `آخر حركة: ${data.lastBy}`;
-        }
-        if (typeof onRemoteState === "function") {
-          onRemoteState(data);
-        }
+        if (data.lastBy) document.getElementById("lastMoveBy").innerText = `آخر حركة: ${data.lastBy}`;
+        if (typeof onRemoteState === "function") onRemoteState(data);
       });
     }
 
@@ -498,160 +471,238 @@
     if (gameKey === "hub") {
       const HUB_GAMES = [
         { key: "ludo", label: "🎲 لودو الكلاسيكية" },
+        { key: "jackaroo", label: "🎯 جكارو الصليبية" },
         { key: "baloot", label: "♠️ بلوت الواقعية" },
-        { key: "jackaroo", label: "🎯 جكارو الدائرية" },
         { key: "uno", label: "🃏 أونو (Uno)" },
         { key: "xo", label: "❌ إكس-أو (XO)" },
         { key: "werewolf", label: "🐺 الذئب (المافيا)" },
         { key: "riddle", label: "🧩 تحدي الألغاز" }
       ];
-
-      const listHtml = HUB_GAMES.map((g) => {
-        const nextUrl = new URL(window.location.href);
-        nextUrl.searchParams.set("game", g.key);
-        return `<button class="btn-secondary" onclick="window.location.href='${nextUrl.toString()}'">${g.label}</button>`;
-      }).join("");
-
       panel.innerHTML = `
-        <p class="section-title">اختر اللعبة لبدء اللعب والمزامنة الحية مع أصدقائك في نفس الغرفة:</p>
-        ${listHtml}
+        <p class="section-title">اختر اللعبة لبدء اللعب والمزامنة الحية مع أصدقائك:</p>
+        ${HUB_GAMES.map((g) => {
+          const u = new URL(window.location.href);
+          u.searchParams.set("game", g.key);
+          return `<button class="btn-secondary" onclick="window.location.href='${u.toString()}'">${g.label}</button>`;
+        }).join("")}
       `;
     } else if (gameKey === "ludo") {
-      const RING_COORDS = [
-        [3, 0], [3, 1], [3, 2], [2, 3], [1, 3], [0, 3], [0, 4],
-        [0, 5], [1, 5], [2, 5], [3, 6], [3, 7], [3, 8], [4, 8],
-        [5, 8], [5, 7], [5, 6], [6, 5], [7, 5], [8, 5], [8, 4],
-        [8, 3], [7, 3], [6, 3], [5, 2], [5, 1], [5, 0], [4, 0]
+      const TRACK = [
+        [6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],
+        [1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],
+        [8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],
+        [13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]
       ];
+      const SAFE_SET = new Set(["6,1","0,8","8,13","14,6","2,6","6,12","12,8","8,2"]);
 
       let pawns = [-1, -1, -1, -1];
       let selectedPawn = 0;
       let dice = 0;
       let statusNote = "";
 
-      onRemoteState = function (data) {
+      onRemoteState = (data) => {
         if (Array.isArray(data.pawns)) pawns = data.pawns;
         if (typeof data.dice === "number") dice = data.dice;
         if (data.statusNote !== undefined) statusNote = data.statusNote;
-        renderLudoClassic();
+        renderLudo();
       };
 
-      function isYardCell(r, c) {
-        return (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3) || (r > 5 && c > 5);
-      }
+      function renderLudo() {
+        const trackMap = new Map();
+        pawns.forEach((pos, idx) => {
+          if (pos >= 0) {
+            const [r, c] = TRACK[pos % TRACK.length];
+            const k = `${r},${c}`;
+            if (!trackMap.has(k)) trackMap.set(k, []);
+            trackMap.get(k).push(idx);
+          }
+        });
 
-      function renderLudoClassic() {
-        const boardCells = [];
-        for (let r = 0; r < 9; r++) {
-          for (let c = 0; c < 9; c++) {
-            if (r >= 3 && r <= 5 && c >= 3 && c <= 5) {
-              if (r === 4 && c === 4) {
-                boardCells.push(`<div class="center-home">★</div>`);
-              } else {
-                let extra = "";
-                if (r === 4 && c < 4) extra = "red-path";
-                if (r === 4 && c > 4) extra = "yellow-path";
-                if (c === 4 && r < 4) extra = "green-path";
-                if (c === 4 && r > 4) extra = "blue-path";
-                boardCells.push(`<div class="sq ${extra}"></div>`);
-              }
+        const cells = [];
+        for (let r = 0; r < 15; r++) {
+          for (let c = 0; c < 15; c++) {
+            if (r === 0 && c === 0) {
+              cells.push(`<div class="l-yard l-blue" style="grid-column:span 6;grid-row:span 6;"><div class="l-yard-inner">${renderYardTokens("t-blue")}</div></div>`);
+              continue;
+            }
+            if (r === 0 && c === 9) {
+              cells.push(`<div class="l-yard l-red" style="grid-column:span 6;grid-row:span 6;"><div class="l-yard-inner">${renderYardTokens("t-red", false)}</div></div>`);
+              continue;
+            }
+            if (r === 9 && c === 0) {
+              cells.push(`<div class="l-yard l-yellow" style="grid-column:span 6;grid-row:span 6;"><div class="l-yard-inner">${renderYardTokens("t-yellow", false)}</div></div>`);
+              continue;
+            }
+            if (r === 9 && c === 9) {
+              cells.push(`<div class="l-yard l-green" style="grid-column:span 6;grid-row:span 6;"><div class="l-yard-inner">${renderYardTokens("t-green", false)}</div></div>`);
+              continue;
+            }
+            if (r < 6 && c < 6 || r < 6 && c > 8 || r > 8 && c < 6 || r > 8 && c > 8) continue;
+
+            if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
+              if (r === 6 && c === 6) cells.push(`<div class="l-center" style="grid-column:span 3;grid-row:span 3;">★</div>`);
               continue;
             }
 
-            if (isYardCell(r, c)) {
-              if (r === 0 && c === 0) {
-                const yardPawns = pawns
-                  .map((pos, idx) =>
-                    pos === -1
-                      ? `<span class="pawn p-red ${selectedPawn === idx ? "selected" : ""}" onclick="pickPawn(${idx})">${idx + 1}</span>`
-                      : `<span style="width:15px;height:15px;border-radius:50%;background:#fee2e2;display:inline-block;"></span>`
-                  )
-                  .join("");
-                boardCells.push(
-                  `<div class="sq red-zone" style="grid-column: span 3; grid-row: span 3;"><div class="home-yard">${yardPawns}</div></div>`
-                );
-              } else if (r === 0 && c === 6) {
-                boardCells.push(
-                  `<div class="sq green-zone" style="grid-column: span 3; grid-row: span 3;"><div class="home-yard"><span class="pawn p-green">1</span><span class="pawn p-green">2</span><span class="pawn p-green">3</span><span class="pawn p-green">4</span></div></div>`
-                );
-              } else if (r === 6 && c === 0) {
-                boardCells.push(
-                  `<div class="sq blue-zone" style="grid-column: span 3; grid-row: span 3;"><div class="home-yard"><span class="pawn p-blue">1</span><span class="pawn p-blue">2</span><span class="pawn p-blue">3</span><span class="pawn p-blue">4</span></div></div>`
-                );
-              } else if (r === 6 && c === 6) {
-                boardCells.push(
-                  `<div class="sq yellow-zone" style="grid-column: span 3; grid-row: span 3;"><div class="home-yard"><span class="pawn p-yellow">1</span><span class="pawn p-yellow">2</span><span class="pawn p-yellow">3</span><span class="pawn p-yellow">4</span></div></div>`
-                );
-              }
-              continue;
-            }
-
-            const ringIdx = RING_COORDS.findIndex(([rr, cc]) => rr === r && cc === c);
             let cls = "";
-            if (ringIdx === 1) cls = "red-path";
-            if (ringIdx === 8) cls = "green-path";
-            if (ringIdx === 15) cls = "yellow-path";
-            if (ringIdx === 22) cls = "blue-path";
+            if (r === 7 && c >= 1 && c <= 5) cls = "l-blue";
+            else if (c === 7 && r >= 1 && r <= 5) cls = "l-red";
+            else if (c === 7 && r >= 9 && r <= 13) cls = "l-yellow";
+            else if (r === 7 && c >= 9 && c <= 13) cls = "l-green";
+            else if (SAFE_SET.has(`${r},${c}`)) cls = "l-safe";
 
-            const herePawns = pawns
-              .map((pos, idx) =>
-                pos === ringIdx
-                  ? `<span class="pawn p-red ${selectedPawn === idx ? "selected" : ""}" onclick="pickPawn(${idx})">${idx + 1}</span>`
-                  : ""
-              )
-              .join("");
+            const occupants = trackMap.get(`${r},${c}`) || [];
+            const inner = occupants.length
+              ? occupants.map((idx) => `<span class="token t-blue ${selectedPawn === idx ? "selected" : ""}" onclick="pickLudo(${idx})">${idx + 1}</span>`).join("")
+              : (SAFE_SET.has(`${r},${c}`) ? "★" : "");
 
-            boardCells.push(`<div class="sq ${cls}">${herePawns}</div>`);
+            cells.push(`<div class="l-cell ${cls}">${inner}</div>`);
           }
         }
 
-        const pawnButtons = pawns
-          .map((pos, idx) => {
-            const label = pos === -1 ? "في البيت" : `خانة ${pos + 1}`;
-            return `<button class="piece-btn ${selectedPawn === idx ? "active" : ""}" onclick="pickPawn(${idx})">قطعة ${idx + 1} (${label})</button>`;
-          })
-          .join("");
+        function renderYardTokens(colorClass, interactive = true) {
+          return [0, 1, 2, 3].map((idx) => {
+            const inYard = interactive && pawns[idx] === -1;
+            const tok = inYard
+              ? `<span class="token ${colorClass} ${selectedPawn === idx ? "selected" : ""}" onclick="pickLudo(${idx})">${idx + 1}</span>`
+              : "";
+            return `<div class="l-hole">${tok}</div>`;
+          }).join("");
+        }
 
         panel.innerHTML = `
-          <p class="section-title">طاولة لودو الكلاسيكية (تتحدث لحظيًا مع الغرفة):</p>
-          <div class="ludo-board-wrap">
-            <div class="ludo-grid">${boardCells.join("")}</div>
-          </div>
+          <p class="section-title">طاولة لودو الكلاسيكية (متزامنة لحظيًا):</p>
+          <div class="ludo-frame"><div class="ludo-15">${cells.join("")}</div></div>
           <div class="dice-box">${dice ? `🎲 نتيجة النرد: ${dice}` : "🎲 النرد جاهز للرمي"}</div>
-          <div class="controls-row">${pawnButtons}</div>
-          <button class="btn-secondary" onclick="rollClassicDice()">🎲 رمي النرد ومزامنته</button>
-          <button class="btn-primary" onclick="sendClassicMove()">🚀 تحريك القطعة ومزامنتها</button>
+          <div class="controls-row">
+            ${pawns.map((pos, idx) => `<button class="piece-btn ${selectedPawn === idx ? "active" : ""}" onclick="pickLudo(${idx})">قطعة ${idx + 1} (${pos === -1 ? "البيت" : "خانة " + (pos + 1)})</button>`).join("")}
+          </div>
+          <button class="btn-secondary" onclick="rollLudo()">🎲 رمي النرد ومزامنته</button>
+          <button class="btn-primary" onclick="moveLudo()">🚀 تحريك القطعة ومزامنتها</button>
           <button class="btn-secondary" onclick="sendToBot({ action: 'ludo_move', dice, piece_index: selectedPawn, pawns })">📩 إرسال الحالة للبوت</button>
           <div class="status-msg">${statusNote}</div>
         `;
       }
 
-      window.pickPawn = function (idx) { selectedPawn = idx; renderLudoClassic(); };
-      window.rollClassicDice = function () {
-        dice = Math.floor(Math.random() * 6) + 1;
-        statusNote = "";
-        syncLiveState({ pawns, dice, statusNote });
-        renderLudoClassic();
-      };
-      window.sendClassicMove = function () {
+      window.pickLudo = (idx) => { selectedPawn = idx; renderLudo(); };
+      window.rollLudo = () => { dice = Math.floor(Math.random() * 6) + 1; syncLiveState({ pawns, dice, statusNote }); renderLudo(); };
+      window.moveLudo = () => {
         if (!dice) dice = Math.floor(Math.random() * 6) + 1;
         const cur = pawns[selectedPawn];
         if (cur === -1) {
-          if (dice === 6) {
-            pawns[selectedPawn] = 1;
-            statusNote = `${playerName} أخرج قطعة #${selectedPawn + 1}`;
-          } else {
-            statusNote = "تحتاج إلى رقم 6 لإخراج القطعة من البيت.";
-          }
+          if (dice === 6) { pawns[selectedPawn] = 0; statusNote = `${playerName} أخرج قطعة #${selectedPawn + 1}`; }
+          else statusNote = "تحتاج إلى رقم 6 لإخراج القطعة من البيت.";
         } else {
-          pawns[selectedPawn] = (cur + dice) % RING_COORDS.length;
+          pawns[selectedPawn] = (cur + dice) % TRACK.length;
           statusNote = `${playerName} حرّك قطعة #${selectedPawn + 1} بمقدار ${dice}`;
         }
         syncLiveState({ pawns, dice, statusNote });
-        renderLudoClassic();
+        renderLudo();
       };
 
-      renderLudoClassic();
+      renderLudo();
+    } else if (gameKey === "jackaroo") {
+      const JK_CARDS = [
+        { code: "-4", rank: "4♠", main: "-4", sub: "رجوع 4", red: false },
+        { code: "A", rank: "A♥", main: "+1/+11", sub: "خروج/خطوة", red: true },
+        { code: "K", rank: "K♣", main: "K", sub: "خروج مباشر", red: false },
+        { code: "7", rank: "7♣", main: "7", sub: "x+y=7", red: false }
+      ];
+
+      let selectedCard = 0;
+      let selectedMarble = 0;
+      let marbles = [0, 1, 2, 3];
+      let centerCard = "8♠";
+
+      onRemoteState = (data) => {
+        if (Array.isArray(data.marbles)) marbles = data.marbles;
+        if (data.centerCard) centerCard = data.centerCard;
+        renderJackaroo();
+      };
+
+      function crossPoints() {
+        const pts = [];
+        for (let i = 0; i < 12; i++) {
+          const x = 140 + i * 19;
+          pts.push([x, 185], [x, 275]);
+        }
+        for (let i = 0; i < 12; i++) {
+          const y = 140 + i * 19;
+          pts.push([185, y], [275, y]);
+        }
+        return pts;
+      }
+
+      function renderJackaroo() {
+        const holes = crossPoints().map(([x, y], idx) => {
+          const mIdx = marbles.findIndex((m) => m % 48 === idx);
+          const fill = mIdx === 0 ? "#ef4444" : mIdx === 1 ? "#3b82f6" : mIdx === 2 ? "#22c55e" : mIdx === 3 ? "#eab308" : "#5c4033";
+          const r = mIdx !== -1 ? 6.5 : 3.5;
+          const stroke = mIdx !== -1 ? "#fff" : "#d7ccc8";
+          return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.3" />`;
+        }).join("");
+
+        const homeBases = [
+          { cx: 112, cy: 112, color: "#3b82f6" },
+          { cx: 348, cy: 112, color: "#ef4444" },
+          { cx: 112, cy: 348, color: "#eab308" },
+          { cx: 348, cy: 348, color: "#22c55e" }
+        ].map((b) => `
+          <g>
+            <circle cx="${b.cx - 14}" cy="${b.cy}" r="5" fill="${b.color}" />
+            <circle cx="${b.cx}" cy="${b.cy - 14}" r="5" fill="${b.color}" />
+            <circle cx="${b.cx + 14}" cy="${b.cy}" r="5" fill="${b.color}" />
+            <circle cx="${b.cx}" cy="${b.cy + 14}" r="5" fill="${b.color}" />
+          </g>
+        `).join("");
+
+        panel.innerHTML = `
+          <div class="jk-stage">
+            <div class="jk-players-row">
+              <div class="jk-seat"><span>🔵 اللاعب 1</span><b>A</b></div>
+              <div class="jk-seat"><span>🔴 اللاعب 2</span><b>B</b></div>
+              <div class="jk-seat"><span>🟡 اللاعب 3</span><b>A</b></div>
+              <div class="jk-seat"><span>🟢 اللاعب 4</span><b>B</b></div>
+            </div>
+            <div class="jk-board-box">
+              <svg viewBox="0 0 460 460">
+                <rect x="0" y="0" width="460" height="460" rx="16" fill="#d9b382" />
+                <path d="M162 20 H298 V162 H440 V298 H298 V440 H162 V298 H20 V162 H162 Z" fill="#f3dec0" stroke="#8d6e63" stroke-width="5" />
+                ${holes}
+                ${homeBases}
+                <rect x="195" y="195" width="70" height="70" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="230" y="238" text-anchor="middle" font-size="24" font-weight="bold" fill="#0f172a">${centerCard}</text>
+              </svg>
+            </div>
+            <div class="controls-row" style="margin-bottom:8px;">
+              ${marbles.map((pos, idx) => `<button class="piece-btn ${selectedMarble === idx ? "active" : ""}" onclick="pickJk(${idx})">بيدق #${idx + 1} (خانة ${(pos % 48) + 1})</button>`).join("")}
+            </div>
+            <div class="jk-cards-grid">
+              ${JK_CARDS.map((c, idx) => `
+                <button class="jk-card ${c.red ? "red" : ""} ${selectedCard === idx ? "selected" : ""}" onclick="pickJkCard(${idx})">
+                  <div class="jk-card-top"><span>${c.rank}</span><span>${c.rank}</span></div>
+                  <div class="jk-card-main">${c.main}</div>
+                  <div class="jk-card-sub">${c.sub}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <button class="btn-primary" onclick="playJk()">🎯 لعب البطاقة ومزامنتها</button>
+        `;
+      }
+
+      window.pickJk = (idx) => { selectedMarble = idx; renderJackaroo(); };
+      window.pickJkCard = (idx) => { selectedCard = idx; renderJackaroo(); };
+      window.playJk = () => {
+        const c = JK_CARDS[selectedCard];
+        const step = c.code === "-4" ? -4 : c.code === "7" ? 7 : 1;
+        marbles[selectedMarble] = (marbles[selectedMarble] + step + 48) % 48;
+        centerCard = c.rank;
+        syncLiveState({ marbles, centerCard });
+        renderJackaroo();
+      };
+
+      renderJackaroo();
     } else if (gameKey === "baloot") {
       const CARDS = [
         { code: "7_spade", rank: "7", suit: "♠️", suitName: "بستوني", red: false },
@@ -663,202 +714,29 @@
         { code: "K_diamond", rank: "شايب", suit: "♦️", suitName: "ديمن", red: true },
         { code: "A_club", rank: "أكة", suit: "♣️", suitName: "سبيت", red: false }
       ];
-
-      const TRUMPS = [
-        { idx: 0, label: "♠️ بستوني" },
-        { idx: 1, label: "♥️ هاص" },
-        { idx: 2, label: "♦️ ديمن" },
-        { idx: 3, label: "♣️ سبيت" }
-      ];
-
-      let mode = "play";
-      let bid = "hokom";
-      let trumpIdx = 0;
       let selectedCard = 0;
-      let tableCardLabel = "لا توجد ورقة على الطاولة بعد";
-
-      onRemoteState = function (data) {
-        if (data.bid) bid = data.bid;
-        if (typeof data.trumpIdx === "number") trumpIdx = data.trumpIdx;
-        if (data.tableCardLabel) tableCardLabel = data.tableCardLabel;
-        renderBalootRealistic();
-      };
-
-      function renderBalootRealistic() {
-        const modeSwitch = `
-          <div class="row-2" style="margin-bottom: 10px;">
-            <button class="opt-btn ${mode === "play" ? "active" : ""}" onclick="setBlMode('play')">🂠 لعب ورقة</button>
-            <button class="opt-btn ${mode === "bid" ? "active" : ""}" onclick="setBlMode('bid')">📢 طلب حكم / صن</button>
-          </div>
-        `;
-
-        if (mode === "bid") {
-          const trumpSelector =
-            bid === "hokom"
-              ? `
-                <p class="section-title">اختر لون الحكم:</p>
-                <div class="row-2">
-                  ${TRUMPS.map((t, i) => `
-                    <button class="opt-btn ${trumpIdx === i ? "active" : ""}" onclick="pickBlTrump(${i})">${t.label}</button>
-                  `).join("")}
-                </div>
-              `
-              : "";
-
-          panel.innerHTML = `
-            ${modeSwitch}
-            <div class="baloot-felt">
-              <div class="table-banner">
-                <span>طاولة بلوت</span>
-                <span>الطلب: <b>${bid === "hokom" ? "حكم" : bid === "sun" ? "صن" : "باس"}</b></span>
-              </div>
-              <div class="row-3">
-                <button class="opt-btn ${bid === "hokom" ? "active" : ""}" onclick="pickBlBid('hokom')">👑 حكم</button>
-                <button class="opt-btn ${bid === "sun" ? "active" : ""}" onclick="pickBlBid('sun')">☀️ صن</button>
-                <button class="opt-btn ${bid === "pass" ? "active" : ""}" onclick="pickBlBid('pass')">⏭️ باس</button>
-              </div>
-              ${trumpSelector}
-            </div>
-            <button class="btn-primary" onclick="sendBlBid()">✅ مزامنة الطلب مع الغرفة</button>
-          `;
-          return;
-        }
-
-        const cardsHtml = CARDS.map((c, idx) => {
-          const colorCls = c.red ? "red-suit" : "black-suit";
-          const selCls = selectedCard === idx ? "selected" : "";
-          return `
-            <button class="playing-card ${colorCls} ${selCls}" onclick="pickBlCard(${idx})">
-              <span class="card-rank">${c.rank}</span>
-              <span class="card-suit-big">${c.suit}</span>
-              <span class="card-sub">${c.suitName}</span>
-            </button>
-          `;
-        }).join("");
-
-        const chosen = CARDS[selectedCard];
+      let tableCard = "لا توجد ورقة بعد";
+      onRemoteState = (d) => { if (d.tableCard) { tableCard = d.tableCard; renderBaloot(); } };
+      function renderBaloot() {
         panel.innerHTML = `
-          ${modeSwitch}
           <div class="baloot-felt">
-            <div class="table-banner">
-              <span>على الطاولة: <b>${tableCardLabel}</b></span>
-              <span>المختارة: <b>${chosen.rank} ${chosen.suit}</b></span>
-            </div>
-            <div class="playing-cards-hand">${cardsHtml}</div>
-          </div>
-          <button class="btn-primary" onclick="sendBlCard()">♠️ لعب ${chosen.rank} ${chosen.suit} ومزامنتها</button>
-        `;
-      }
-
-      window.setBlMode = function (m) { mode = m; renderBalootRealistic(); };
-      window.pickBlBid = function (b) { bid = b; renderBalootRealistic(); };
-      window.pickBlTrump = function (i) { trumpIdx = i; renderBalootRealistic(); };
-      window.sendBlBid = function () {
-        syncLiveState({ bid, trumpIdx, trumpSuit: TRUMPS[trumpIdx].label });
-        renderBalootRealistic();
-      };
-      window.pickBlCard = function (idx) { selectedCard = idx; renderBalootRealistic(); };
-      window.sendBlCard = function () {
-        const c = CARDS[selectedCard];
-        tableCardLabel = `${c.rank} ${c.suit} (${playerName})`;
-        syncLiveState({ bid, trumpIdx, tableCardLabel, lastCard: c.code });
-        renderBalootRealistic();
-      };
-
-      renderBalootRealistic();
-    } else if (gameKey === "jackaroo") {
-      const HOLES_COUNT = 24;
-      const JK_CARDS = [
-        { code: "A", name: "آس A", desc: "خروج/خطوة" },
-        { code: "K", name: "شايب K", desc: "خروج من البيت" },
-        { code: "5", name: "خمسة 5", desc: "+5 خانات" },
-        { code: "4", name: "أربعة 4", desc: "-4 خانات" },
-        { code: "J", name: "ولد J", desc: "تبديل بيدقين" },
-        { code: "7", name: "سبعة 7", desc: "تقسيم 7 خطوات" }
-      ];
-
-      let selectedCard = 0;
-      let selectedMarble = 0;
-      let marblesPos = [0, 6, 12, 18];
-
-      onRemoteState = function (data) {
-        if (Array.isArray(data.marblesPos)) marblesPos = data.marblesPos;
-        renderJackarooCircle();
-      };
-
-      function renderJackarooCircle() {
-        let holesHtml = "";
-        for (let i = 0; i < HOLES_COUNT; i++) {
-          const angle = (i / HOLES_COUNT) * 2 * Math.PI - Math.PI / 2;
-          const xPct = 50 + 40 * Math.cos(angle);
-          const yPct = 50 + 40 * Math.sin(angle);
-
-          let startCls = "";
-          if (i === 0) startCls = "start-red";
-          else if (i === 6) startCls = "start-green";
-          else if (i === 12) startCls = "start-yellow";
-          else if (i === 18) startCls = "start-blue";
-
-          const marbleIdx = marblesPos.findIndex((p) => p === i);
-          const inner =
-            marbleIdx !== -1
-              ? `<span class="pawn p-red ${selectedMarble === marbleIdx ? "selected" : ""}" onclick="pickJkMarble(${marbleIdx})">${marbleIdx + 1}</span>`
-              : `${i + 1}`;
-
-          holesHtml += `
-            <div class="jk-hole ${startCls}" style="left:${xPct.toFixed(1)}%; top:${yPct.toFixed(1)}%;">
-              ${inner}
-            </div>
-          `;
-        }
-
-        const cardsHtml = JK_CARDS.map((c, idx) => `
-          <button class="playing-card black-suit ${selectedCard === idx ? "selected" : ""}" style="min-height:66px;" onclick="pickJkCard(${idx})">
-            <span class="card-rank">${c.name}</span>
-            <span class="card-sub">${c.desc}</span>
-          </button>
-        `).join("");
-
-        const marbleBtns = marblesPos.map((pos, idx) => `
-          <button class="piece-btn ${selectedMarble === idx ? "active" : ""}" onclick="pickJkMarble(${idx})">
-            بيدق #${idx + 1} (خانة ${pos + 1})
-          </button>
-        `).join("");
-
-        panel.innerHTML = `
-          <p class="section-title">لوحة جكارو الدائرية (متزامنة لحظيًا):</p>
-          <div class="jackaroo-wrap">
-            ${holesHtml}
-            <div class="jk-center-info">
-              <b>جكارو</b>
-              <span>بيدق #${selectedMarble + 1}</span>
-              <span>بطاقة: ${JK_CARDS[selectedCard].name}</span>
+            <div class="table-banner"><span>على الطاولة: <b>${tableCard}</b></span></div>
+            <div class="playing-cards-hand">
+              ${CARDS.map((c, i) => `
+                <button class="playing-card ${c.red ? "red-suit" : ""} ${selectedCard === i ? "selected" : ""}" onclick="pickBl(${i})">
+                  <b>${c.rank}</b><span style="font-size:20px;">${c.suit}</span><small>${c.suitName}</small>
+                </button>
+              `).join("")}
             </div>
           </div>
-          <div class="controls-row">${marbleBtns}</div>
-          <p class="section-title" style="margin-top:10px;">بطاقات اليد:</p>
-          <div class="playing-cards-hand" style="grid-template-columns: repeat(3, 1fr);">${cardsHtml}</div>
-          <button class="btn-primary" onclick="sendJkMove()">🎯 تنفيذ الحركة ومزامنتها</button>
+          <button class="btn-primary" onclick="playBl()">♠️ لعب الورقة ومزامنتها</button>
         `;
       }
-
-      window.pickJkMarble = function (idx) { selectedMarble = idx; renderJackarooCircle(); };
-      window.pickJkCard = function (idx) { selectedCard = idx; renderJackarooCircle(); };
-      window.sendJkMove = function () {
-        const card = JK_CARDS[selectedCard];
-        let step = 1;
-        if (card.code === "5") step = 5;
-        else if (card.code === "4") step = -4;
-        else if (card.code === "7") step = 7;
-
-        marblesPos[selectedMarble] = (marblesPos[selectedMarble] + step + HOLES_COUNT) % HOLES_COUNT;
-        syncLiveState({ marblesPos, card: card.code, marble: selectedMarble + 1 });
-        renderJackarooCircle();
-      };
-
-      renderJackarooCircle();
+      window.pickBl = (i) => { selectedCard = i; renderBaloot(); };
+      window.playBl = () => { const c = CARDS[selectedCard]; tableCard = `${c.rank} ${c.suit} (${playerName})`; syncLiveState({ tableCard }); renderBaloot(); };
+      renderBaloot();
     } else if (gameKey === "uno") {
-      const UNO_HAND = [
+      const HAND = [
         { code: "red:7", label: "🔴 7 أحمر", color: "red" },
         { code: "blue:skip", label: "🔵 تخطي أزرق", color: "blue" },
         { code: "green:reverse", label: "🟢 عكس أخضر", color: "green" },
@@ -866,96 +744,39 @@
         { code: "wild:wild", label: "🌈 جوكر لون", color: "wild" },
         { code: "wild:+4", label: "🌈 +4 جوكر", color: "wild" }
       ];
-
-      let selectedIdx = 0;
-      let topCard = "🔴 7 أحمر";
-
-      onRemoteState = function (data) {
-        if (data.topCard) topCard = data.topCard;
-        renderUno();
-      };
-
+      let sel = 0, top = "🔴 7 أحمر";
+      onRemoteState = (d) => { if (d.top) { top = d.top; renderUno(); } };
       function renderUno() {
-        const cardsHtml = UNO_HAND.map((c, idx) => `
-          <button class="card-item uno-${c.color} ${selectedIdx === idx ? "selected" : ""}" onclick="pickUno(${idx})">
-            <b>${c.label}</b>
-          </button>
-        `).join("");
-
         panel.innerHTML = `
-          <div class="dice-box">الورقة الحالية على الطاولة: <b>${topCard}</b></div>
-          <div class="cards-grid">${cardsHtml}</div>
+          <div class="dice-box">الورقة الحالية: <b>${top}</b></div>
+          <div class="cards-grid">${HAND.map((c, i) => `<button class="card-item uno-${c.color} ${sel === i ? "selected" : ""}" onclick="pickUno(${i})"><b>${c.label}</b></button>`).join("")}</div>
           <button class="btn-primary" onclick="playUno()">🃏 لعب الورقة ومزامنتها</button>
         `;
       }
-
-      window.pickUno = function (idx) { selectedIdx = idx; renderUno(); };
-      window.playUno = function () {
-        topCard = UNO_HAND[selectedIdx].label;
-        syncLiveState({ topCard, cardCode: UNO_HAND[selectedIdx].code });
-        renderUno();
-      };
-
+      window.pickUno = (i) => { sel = i; renderUno(); };
+      window.playUno = () => { top = HAND[sel].label; syncLiveState({ top }); renderUno(); };
       renderUno();
     } else if (gameKey === "xo") {
-      let board = Array(9).fill("");
-      let mark = "❌";
-
-      onRemoteState = function (data) {
-        if (Array.isArray(data.board)) board = data.board;
-        if (data.mark) mark = data.mark;
-        renderXO();
-      };
-
+      let board = Array(9).fill(""), mark = "❌";
+      onRemoteState = (d) => { if (Array.isArray(d.board)) { board = d.board; mark = d.mark || mark; renderXO(); } };
       function renderXO() {
-        const cellsHtml = board
-          .map((val, idx) => `<button class="xo-cell" onclick="tapXO(${idx})">${val || "⬜"}</button>`)
-          .join("");
-
         panel.innerHTML = `
-          <p class="section-title">لوحة إكس-أو المتزامنة — الدور التالي: ${mark}</p>
-          <div class="xo-grid">${cellsHtml}</div>
+          <p class="section-title">الدور التالي: ${mark}</p>
+          <div class="xo-grid">${board.map((v, i) => `<button class="xo-cell" onclick="tapXO(${i})">${v || "⬜"}</button>`).join("")}</div>
           <button class="btn-secondary" onclick="resetXO()">🔄 إعادة تعيين اللوحة</button>
         `;
       }
-
-      window.tapXO = function (idx) {
-        if (board[idx]) return;
-        board[idx] = mark;
-        mark = mark === "❌" ? "⭕" : "❌";
-        syncLiveState({ board, mark });
-        renderXO();
-      };
-
-      window.resetXO = function () {
-        board = Array(9).fill("");
-        mark = "❌";
-        syncLiveState({ board, mark });
-        renderXO();
-      };
-
+      window.tapXO = (i) => { if (board[i]) return; board[i] = mark; mark = mark === "❌" ? "⭕" : "❌"; syncLiveState({ board, mark }); renderXO(); };
+      window.resetXO = () => { board = Array(9).fill(""); mark = "❌"; syncLiveState({ board, mark }); renderXO(); };
       renderXO();
     } else {
-      let lastActionText = "لا توجد حركة مسجلة بعد";
-      onRemoteState = function (data) {
-        if (data.lastActionText) lastActionText = data.lastActionText;
-        renderGeneric();
-      };
-
-      function renderGeneric() {
-        panel.innerHTML = `
-          <div class="dice-box" style="font-size:15px;">${lastActionText}</div>
-          <button class="btn-primary" onclick="triggerGenericAction()">🚀 تنفيذ حركة ومزامنتها مع الغرفة</button>
-        `;
+      let txt = "لا توجد حركة مسجلة بعد";
+      onRemoteState = (d) => { if (d.txt) { txt = d.txt; renderGen(); } };
+      function renderGen() {
+        panel.innerHTML = `<div class="dice-box">${txt}</div><button class="btn-primary" onclick="actGen()">🚀 تنفيذ حركة ومزامنتها</button>`;
       }
-
-      window.triggerGenericAction = function () {
-        lastActionText = `نفّذ ${playerName} خطوة في ${GAME_LABELS[gameKey] || gameKey}`;
-        syncLiveState({ lastActionText });
-        renderGeneric();
-      };
-
-      renderGeneric();
+      window.actGen = () => { txt = `نفّذ ${playerName} خطوة في ${GAME_LABELS[gameKey] || gameKey}`; syncLiveState({ txt }); renderGen(); };
+      renderGen();
     }
   </script>
 </body>
